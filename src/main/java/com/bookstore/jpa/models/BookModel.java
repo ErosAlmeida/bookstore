@@ -2,7 +2,6 @@ package com.bookstore.jpa.models;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import jakarta.persistence.*;
-
 import java.io.Serializable;
 import java.util.UUID;
 
