@@ -18,6 +18,10 @@ public class BookModel implements Serializable {
     @Column(nullable = false, unique = true)
     private String title;
 
+    @ManyToOne//(fech = fechType.LAZY)
+    @JoinColumn(name = "publisher_id")
+    private PublisherModel publisher;//Vai ser uma relação manyToOne
+
     public UUID getId(){
         return id;
     }
