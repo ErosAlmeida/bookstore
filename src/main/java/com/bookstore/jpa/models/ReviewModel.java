@@ -11,18 +11,17 @@ import java.util.UUID;
 @Entity
 @Table(name = "TB_REVIEW")
 public class ReviewModel implements Serializable {
-    @Serial
-    private static final long serialVersionUID = 1L;
+
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false)
     private String comment;
 
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @OneToMany(mappedBy = "publisher", fetch = FetchType.LAZY)
-    private Set<BookModel> books = new HashSet<>();
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "book_id")
+    private BookModel book;
 
     public UUID getId(){
         return id;
